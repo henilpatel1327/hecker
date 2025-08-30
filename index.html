@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community Mangrove Watch</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-green: #2d5a32;
+            --accent-blue: #4a90e2;
+            --ocean-blue: #1e40af;
+            --forest-green: #16a34a;
+            --warning-orange: #f59e0b;
+            --danger-red: #ef4444;
+            --light-green: #dcfce7;
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --text-dark: #1f2937;
+            --text-light: #f8fafc;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e40af 0%, #2d5a32 50%, #16a34a 100%);
+            min-height: 100vh;
+            color: var(--text-light);
+            overflow-x: hidden;
+        }
+
+        /* Animated background elements */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .wave {
+            position: absolute;
+            width: 200%;
+            height: 200px;
+            background: linear-gradient(45deg, rgba(74, 144, 226, 0.3), rgba(45, 90, 50, 0.3));
+            border-radius: 50%;
+            animation: wave 8s ease-in-out infinite;
+        }
+
+        .wave:nth-child(1) { top: 10%; left: -50%; animation-delay: 0s; }
+        .wave:nth-child(2) { top: 50%; right: -50%; animation-delay: 2s; }
+        .wave:nth-child(3) { bottom: 10%; left: -50%; animation-delay: 4s; }
+
+        @keyframes wave {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(180deg) scale(1.1); }
+        }
+
+        /* Header */
+        .header {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--text-light);
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(45deg, var(--forest-green), var(--accent-blue));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .nav-links a:hover::before {
+            left: 100%;
+        }
+
+        .nav-links a:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Main container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Hero section */
+        .hero {
+            text-align: center;
+            padding: 4rem 0;
+            margin-bottom: 3rem;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #ffffff, #a7f3d0, #6ee7b7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: glow 3s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.2); }
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        .cta-button {
+            background: linear-gradient(45deg, var(--forest-green), var(--accent-blue));
+            color: white;
+            padding: 1rem 3rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Dashboard grid */
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--forest-green), var(--accent-blue));
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            border-color: rgba(255, 255, 255, 0.4);
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .card-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(45deg, var(--forest-green), var(--accent-blue));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        /* Report form */
+        .report-form {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin-top: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+            background: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 0 20px rgba(74, 144, 226, 0.3);
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(45deg, var(--forest-green), var(--accent-blue));
+            color: white;
+            padding: 1rem;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Statistics */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .stat-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1.5rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .stat-item:hover {
+            transform: scale(1.05);
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--forest-green);
+            display: block;
+            text-shadow: 0 0 20px rgba(22, 163, 74, 0.5);
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-top: 0.5rem;
+        }
+
+        /* Map placeholder */
+        .map-container {
+            background: rgba(30, 64, 175, 0.3);
+            border-radius: 15px;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .map-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="30" r="3" fill="rgba(34,197,94,0.6)"/><circle cx="60" cy="20" r="2" fill="rgba(239,68,68,0.6)"/><circle cx="80" cy="60" r="4" fill="rgba(34,197,94,0.6)"/><circle cx="30" cy="70" r="3" fill="rgba(245,158,11,0.6)"/><circle cx="70" cy="80" r="2" fill="rgba(34,197,94,0.6)"/></svg>') no-repeat center;
+            background-size: cover;
+            opacity: 0.7;
+        }
+
+        .map-overlay {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        /* Leaderboard */
+        .leaderboard {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin-top: 1rem;
+        }
+
+        .leader-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            margin-bottom: 0.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .leader-item:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(5px);
+        }
+
+        .leader-rank {
+            font-weight: bold;
+            color: var(--warning-orange);
+            font-size: 1.2rem;
+        }
+
+        .leader-name {
+            flex-grow: 1;
+            margin-left: 1rem;
+        }
+
+        .leader-points {
+            font-weight: bold;
+            color: var(--forest-green);
+            font-size: 1.1rem;
+        }
+
+        /* Recent reports */
+        .report-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            border-left: 4px solid var(--accent-blue);
+            transition: all 0.3s ease;
+        }
+
+        .report-item:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateX(5px);
+        }
+
+        .report-status {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-top: 0.5rem;
+        }
+
+        .status-verified { background: var(--forest-green); }
+        .status-pending { background: var(--warning-orange); }
+        .status-investigating { background: var(--accent-blue); }
+
+        /* Photo upload area */
+        .photo-upload {
+            border: 2px dashed rgba(255, 255, 255, 0.4);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .photo-upload:hover {
+            border-color: var(--accent-blue);
+            background: rgba(74, 144, 226, 0.1);
+            transform: scale(1.02);
+        }
+
+        .upload-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            opacity: 0.7;
+        }
+
+        /* Mobile responsive */
+        @media (max-width: 768px) {
+            .nav {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Floating action buttons */
+        .fab-container {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            z-index: 50;
+        }
+
+        .fab {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--forest-green), var(--accent-blue));
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .fab:hover {
+            transform: scale(1.1) rotate(10deg);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        /* AI validation indicator */
+        .ai-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: linear-gradient(45deg, #8b5cf6, #06b6d4);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            animation: shimmer 2s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 4px;
+            margin: 1rem 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(45deg, var(--forest-green), var(--accent-blue));
+            border-radius: 4px;
+            transition: width 0.3s ease;
+            animation: progress-glow 2s ease-in-out infinite;
+        }
+
+        @keyframes progress-glow {
+            0%, 100% { box-shadow: 0 0 5px rgba(74, 144, 226, 0.5); }
+            50% { box-shadow: 0 0 20px rgba(74, 144, 226, 0.8); }
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 200;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 20px;
+            padding: 2rem;
+            max-width: 500px;
+            width: 90%;
+            animation: modalSlideIn 0.3s ease;
+        }
+
+        @keyframes modalSlideIn {
+            from { transform: translateY(-50px) scale(0.9); opacity: 0; }
+            to { transform: translateY(0) scale(1); opacity: 1; }
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .close-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: rotate(90deg);
+        }
+
+        /* Alerts */
+        .alert {
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            border-left: 4px solid;
+            animation: slideIn 0.5s ease;
+        }
+
+        .alert-success {
+            background: rgba(34, 197, 94, 0.2);
+            border-color: var(--forest-green);
+        }
+
+        .alert-warning {
+            background: rgba(245, 158, 11, 0.2);
+            border-color: var(--warning-orange);
+        }
+
+        .alert-danger {
+            background: rgba(239, 68, 68, 0.2);
+            border-color: var(--danger-red);
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(-100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        /* Photo preview */
+        .photo-preview {
+            max-width: 200px;
+            max-height: 200px;
+            border-radius: 10px;
+            margin-top: 1rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation">
+        <div class="wave"></div>
+        <div class="wave"></div>
+        <div class="wave"></div>
+    </div>
+
+    <header class="header">
+        <nav class="nav">
+            <div class="logo">
+                <div class="logo-icon">🌿</div>
+                <span>Mangrove Watch</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#dashboard">Dashboard</a></li>
+                <li><a href="#report">Report</a></li>
+                <li><a href="#leaderboard">Leaderboard</a></li>
+                <li><a href="#alerts">Alerts</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <section class="hero">
+            <h1>Community Mangrove Watch</h1>
+            <p>Protecting our coastal guardians through community-powered monitoring. Join thousands of citizen scientists in safeguarding mangrove ecosystems for future generations.</p>
+            <button class="cta-button" onclick="openReportModal()">🚨 Report Incident</button>
+        </section>
+
+        <div class="dashboard">
+            <!-- Real-time Statistics -->
+            <div class="card">
+                <h3>
+                    <div class="card-icon">📊</div>
+                    Live Statistics
+                </h3>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <span class="stat-number" id="totalReports">1,247</span>
+                        <div class="stat-label">Total Reports</div>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="activeUsers">892</span>
+                        <div class="stat-label">Active Watchers</div>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="protectedArea">15.2k</span>
+                        <div class="stat-label">Hectares Protected</div>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="carbonSaved">8.9M</span>
+                        <div class="stat-label">Tons CO₂ Saved</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Map -->
+            <div class="card">
+                <h3>
+                    <div class="card-icon">🗺</div>
+                    Real-time Monitoring Map
+                </h3>
+                <div class="map-container">
+                    <div class="map-overlay">
+                        <div>🌍 Interactive Satellite Map</div>
+                        <div style="font-size: 0.9rem; margin-top: 0.5rem; opacity: 0.8;">
+                            Click markers to view incident details
+                        </div>
+                    </div>
+                </div>
+                <div class="ai-indicator">
+                    <span>🤖</span>
+                    AI Validation: 94% Accuracy
+                </div>
+            </div>
+
+            <!-- Report Incident -->
+            <div class="card">
+                <h3>
+                    <div class="card-icon">📱</div>
+                    Quick Report
+                </h3>
+                <form class="report-form" onsubmit="submitReport(event)">
+                    <div class="form-group">
+                        <label>Incident Type</label>
+                        <select id="incidentType" required>
+                            <option value="">Select incident type</option>
+                            <option value="illegal-cutting">🪓 Illegal Cutting</option>
+                            <option value="pollution">🏭 Pollution/Dumping</option>
+                            <option value="land-reclamation">🏗 Land Reclamation</option>
+                            <option value="wildlife-disturbance">🐦 Wildlife Disturbance</option>
+                            <option value="other">⚠ Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Location</label>
+                        <input type="text" id="location" placeholder="GPS will auto-detect..." readonly>
+                    </div>
+                    <div class="form-group">
+                        <label>Description</label>
+                        <textarea id="description" rows="3" placeholder="Describe what you observed..."></textarea>
+                    </div>
+                    <div class="photo-upload" onclick="document.getElementById('photoInput').click()">
+                        <div class="upload-icon">📸</div>
+                        <div>Tap to add geotagged photo</div>
+                        <input type="file" id="photoInput" accept="image/*" style="display: none;" onchange="previewPhoto(event)">
+                    </div>
+                    <img id="photoPreview" class="photo-preview" style="display: none;">
+                    <button type="submit" class="submit-btn">Submit Report</button>
+                </form>
+            </div>
+
+            <!-- Leaderboard -->
+            <div class="card">
+                <h3>
+                    <div class="card-icon">🏆</div>
+                    Community Champions
+                </h3>
+                <div class="leaderboard">
+                    <div class="leader-item">
+                        <span class="leader-rank">🥇</span>
+                        <span class="leader-name">Priya Patel</span>
+                        <span class="leader-points">2,840 pts</span>
+                    </div>
+                    <div class="leader-item">
+                        <span class="leader-rank">🥈</span>
+                        <span class="leader-name">Ravi Kumar</span>
+                        <span class="leader-points">2,650 pts</span>
+                    </div>
+                    <div class="leader-item">
+                        <span class="leader-rank">🥉</span>
+                        <span class="leader-name">Coastal Guardians</span>
+                        <span class="leader-points">2,420 pts</span>
+                    </div>
+                    <div class="leader-item">
+                        <span class="leader-rank">4</span>
+                        <span class="leader-name">Marine Protectors</span>
+                        <span class="leader-points">2,180 pts</span>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 1rem;">
+                    <span style="opacity: 0.8;">Your Rank: #47 (1,240 pts)</span>
+                </div>
+            </div>
+
+            <!-- Recent Alerts -->
+            <div class="card">
+                <h3>
+                    <div class="card-icon">🚨</div>
+                    Recent Incidents
+                </h3>
+                <div class="report-item">
+                    <strong>Illegal Mangrove Cutting</strong>
+                    <div style="font-size: 0.9rem; opacity: 0.8; margin: 0.5rem 0;">
+                        Reported 8 hours ago • Surat Coastal Area
+                    </div>
+                    <span class="report-status status-pending">Under Review</span>
+                </div>
+            </div>
+
+            <!-- AI Validation System -->
+            <div class="card">
+                <h3>
+                    <div class="card-icon">🤖</div>
+                    AI Validation Engine
+                </h3>
+                <div style="margin-bottom: 1rem;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                        <span>Satellite Analysis</span>
+                        <span>98%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 98%;"></div>
+                    </div>
+                </div>
+                <div style="margin-bottom: 1rem;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                        <span>Photo Verification</span>
+                        <span>92%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 92%;"></div>
+                    </div>
+                </div>
+                <div style="margin-bottom: 1rem;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                        <span>Location Accuracy</span>
+                        <span>96%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 96%;"></div>
+                    </div>
+                </div>
+                <div class="alert alert-success">
+                    <strong>🎯 System Status:</strong> All validation systems operational. Average processing time: 12 minutes
+                </div>
+            </div>
+
+            <!-- Community Impact -->
+            <div class="card">
+                <h3>
+                    <div class="card-icon">🌱</div>
+                    Community Impact
+                </h3>
+                <div style="margin-bottom: 1.5rem;">
+                    <h4 style="color: var(--forest-green); margin-bottom: 1rem;">This Month's Achievements</h4>
+                    <div class="alert alert-success">
+                        <strong>🎉 Milestone Reached:</strong> 50+ illegal activities prevented through community reports
+                    </div>
+                    <div class="alert alert-warning">
+                        <strong>⚠ Active Threat:</strong> Increased cutting activity detected in Bhavnagar region
+                    </div>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">🏅</div>
+                    <div style="font-weight: bold; margin-bottom: 0.5rem;">Community Badge Earned!</div>
+                    <div style="opacity: 0.8;">Mangrove Guardian - Level 3</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SMS Integration Section -->
+        <section style="margin-top: 3rem;">
+            <div class="card" style="grid-column: 1 / -1;">
+                <h3>
+                    <div class="card-icon">📲</div>
+                    SMS Reporting System
+                </h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 1rem;">
+                    <div>
+                        <h4 style="margin-bottom: 1rem; color: var(--accent-blue);">How to Report via SMS</h4>
+                        <div style="background: rgba(255, 255, 255, 0.1); padding: 1rem; border-radius: 10px;">
+                            <p style="margin-bottom: 0.5rem;"><strong>Format:</strong></p>
+                            <code style="background: rgba(0, 0, 0, 0.3); padding: 0.5rem; border-radius: 5px; display: block;">
+                                REPORT [TYPE] [LOCATION] [DESCRIPTION]
+                            </code>
+                            <p style="margin-top: 1rem; font-size: 0.9rem; opacity: 0.8;">
+                                Send to: <strong>+91-98765-WATCH</strong>
+                            </p>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 style="margin-bottom: 1rem; color: var(--forest-green);">Recent SMS Reports</h4>
+                        <div style="space-y: 0.5rem;">
+                            <div style="background: rgba(255, 255, 255, 0.1); padding: 0.8rem; border-radius: 8px; margin-bottom: 0.5rem; border-left: 3px solid var(--forest-green);">
+                                <div style="font-size: 0.9rem;">From: +91-9876543210</div>
+                                <div style="margin: 0.3rem 0; font-weight: 500;">"REPORT CUTTING Kutch mangroves being cut illegally"</div>
+                                <div style="font-size: 0.8rem; opacity: 0.7;">Status: ✅ Verified & Forwarded</div>
+                            </div>
+                            <div style="background: rgba(255, 255, 255, 0.1); padding: 0.8rem; border-radius: 8px; margin-bottom: 0.5rem; border-left: 3px solid var(--warning-orange);">
+                                <div style="font-size: 0.9rem;">From: +91-9876543211</div>
+                                <div style="margin: 0.3rem 0; font-weight: 500;">"REPORT POLLUTION chemicals dumped near mangroves"</div>
+                                <div style="font-size: 0.8rem; opacity: 0.7;">Status: 🔄 Under Review</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Floating Action Buttons -->
+    <div class="fab-container">
+        <button class="fab" onclick="openReportModal()" title="Quick Report">
+            📱
+        </button>
+        <button class="fab" onclick="toggleNotifications()" title="Notifications">
+            🔔
+        </button>
+        <button class="fab" onclick="openMapView()" title="Map View">
+            🗺
+        </button>
+    </div>
+
+    <!-- Report Modal -->
+    <div id="reportModal" class="modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal()">&times;</button>
+            <h2 style="margin-bottom: 1.5rem; text-align: center;">🚨 Report Incident</h2>
+            <form onsubmit="submitFullReport(event)">
+                <div class="form-group">
+                    <label>Incident Type *</label>
+                    <select required>
+                        <option value="">Select incident type</option>
+                        <option value="illegal-cutting">🪓 Illegal Mangrove Cutting</option>
+                        <option value="pollution">🏭 Industrial Pollution</option>
+                        <option value="dumping">🗑 Waste Dumping</option>
+                        <option value="land-reclamation">🏗 Unauthorized Land Reclamation</option>
+                        <option value="wildlife-disturbance">🐦 Wildlife Disturbance</option>
+                        <option value="erosion">🌊 Unusual Erosion</option>
+                        <option value="other">⚠ Other Environmental Threat</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>GPS Coordinates</label>
+                    <input type="text" id="gpsCoords" placeholder="Auto-detecting location..." readonly>
+                </div>
+                <div class="form-group">
+                    <label>Detailed Description *</label>
+                    <textarea rows="4" placeholder="Provide detailed description of the incident..." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Severity Level</label>
+                    <select>
+                        <option value="low">🟢 Low - Minor concern</option>
+                        <option value="medium">🟡 Medium - Moderate threat</option>
+                        <option value="high">🟠 High - Significant damage</option>
+                        <option value="critical">🔴 Critical - Immediate action needed</option>
+                    </select>
+                </div>
+                <div class="photo-upload" onclick="document.getElementById('modalPhotoInput').click()">
+                    <div class="upload-icon">📷</div>
+                    <div>Upload Evidence Photos</div>
+                    <div style="font-size: 0.8rem; opacity: 0.7; margin-top: 0.5rem;">Multiple photos supported</div>
+                    <input type="file" id="modalPhotoInput" accept="image/*" multiple style="display: none;" onchange="previewModalPhotos(event)">
+                </div>
+                <div id="modalPhotoPreview"></div>
+                <button type="submit" class="submit-btn">
+                    🚀 Submit for AI Validation
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Simulate real-time data updates
+        function updateStats() {
+            const stats = {
+                totalReports: document.getElementById('totalReports'),
+                activeUsers: document.getElementById('activeUsers'),
+                protectedArea: document.getElementById('protectedArea'),
+                carbonSaved: document.getElementById('carbonSaved')
+            };
+
+            // Animate numbers
+            setInterval(() => {
+                if (Math.random() > 0.7) {
+                    const currentReports = parseInt(stats.totalReports.textContent.replace(',', ''));
+                    stats.totalReports.textContent = (currentReports + 1).toLocaleString();
+                    
+                    // Add visual feedback
+                    stats.totalReports.style.color = '#22c55e';
+                    stats.totalReports.style.transform = 'scale(1.1)';
+                    setTimeout(() => {
+                        stats.totalReports.style.color = '';
+                        stats.totalReports.style.transform = '';
+                    }, 1000);
+                }
+
+                if (Math.random() > 0.8) {
+                    const currentUsers = parseInt(stats.activeUsers.textContent);
+                    stats.activeUsers.textContent = Math.min(currentUsers + Math.floor(Math.random() * 3), 1000);
+                }
+            }, 5000);
+        }
+
+        // GPS simulation
+        function simulateGPS() {
+            const locations = [
+                "23.0225° N, 72.5714° E (Ahmedabad Coast)",
+                "21.1702° N, 72.8311° E (Surat Mangroves)",
+                "22.2587° N, 70.1355° E (Kutch Wetlands)",
+                "21.6417° N, 69.6293° E (Bharuch Coast)"
+            ];
+            
+            const gpsInput = document.getElementById('location');
+            const modalGpsInput = document.getElementById('gpsCoords');
+            
+            if (gpsInput) gpsInput.value = locations[Math.floor(Math.random() * locations.length)];
+            if (modalGpsInput) modalGpsInput.value = locations[Math.floor(Math.random() * locations.length)];
+        }
+
+        // Photo preview functions
+        function previewPhoto(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const preview = document.getElementById('photoPreview');
+                    preview.src = e.target.result;
+                    preview.style.display = 'block';
+                    
+                    // Simulate AI analysis
+                    setTimeout(() => {
+                        showAlert('success', '🤖 AI Analysis: Mangrove cutting detected with 94% confidence');
+                    }, 2000);
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function previewModalPhotos(event) {
+            const files = event.target.files;
+            const previewContainer = document.getElementById('modalPhotoPreview');
+            previewContainer.innerHTML = '';
+            
+            for (let file of files) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const img = document.createElement('img');
+                    img.src = e.target.result;
+                    img.className = 'photo-preview';
+                    img.style.display = 'inline-block';
+                    img.style.margin = '0.5rem';
+                    previewContainer.appendChild(img);
+                };
+                reader.readAsDataURL(file);
+            }
+            
+            // Simulate AI validation
+            setTimeout(() => {
+                showAlert('success', '🔍 AI Validation: Photos processed successfully. Satellite data cross-referenced.');
+            }, 3000);
+        }
+
+        // Modal functions
+        function openReportModal() {
+            document.getElementById('reportModal').style.display = 'flex';
+            simulateGPS();
+            // Add entrance animation
+            setTimeout(() => {
+                document.querySelector('.modal-content').style.animation = 'modalSlideIn 0.3s ease';
+            }, 10);
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('reportModal');
+            modal.style.display = 'none';
+        }
+
+        // Form submission
+        function submitReport(event) {
+            event.preventDefault();
+            
+            // Simulate AI processing
+            showAlert('success', '📤 Report submitted! AI validation in progress...');
+            
+            setTimeout(() => {
+                showAlert('success', '✅ Report verified and forwarded to authorities. +50 points earned!');
+                // Reset form
+                event.target.reset();
+                document.getElementById('photoPreview').style.display = 'none';
+                simulateGPS();
+            }, 3000);
+        }
+
+        function submitFullReport(event) {
+            event.preventDefault();
+            
+            // Create loading overlay
+            const submitBtn = event.target.querySelector('.submit-btn');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '🔄 Processing...';
+            submitBtn.disabled = true;
+            
+            // Simulate AI validation process
+            setTimeout(() => {
+                showAlert('success', '🤖 AI Validation Complete: High priority incident detected!');
+                submitBtn.innerHTML = '✅ Report Submitted';
+                
+                setTimeout(() => {
+                    closeModal();
+                    showAlert('success', '🚨 Authorities notified! Your contribution helps protect 15.2k hectares of mangroves.');
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                }, 2000);
+            }, 4000);
+        }
+
+        // Alert system
+        function showAlert(type, message) {
+            const alertDiv = document.createElement('div');
+            alertDiv.className = alert-$ {type};
+            alertDiv.innerHTML = message;
+            alertDiv.style.position = 'fixed';
+            alertDiv.style.top = '100px';
+            alertDiv.style.right = '20px';
+            alertDiv.style.zIndex = '300';
+            alertDiv.style.minWidth = '300px';
+            alertDiv.style.maxWidth = '400px';
+            
+            document.body.appendChild(alertDiv);
+            
+            // Auto remove after 5 seconds
+            setTimeout(() => {
+                alertDiv.style.animation = 'slideOut 0.5s ease forwards';
+                setTimeout(() => {
+                    if (alertDiv.parentNode) {
+                        alertDiv.parentNode.removeChild(alertDiv);
+                    }
+                }, 500);
+            }, 5000);
+        }
+
+        // Notification system
+        let notificationsEnabled = true;
+        function toggleNotifications() {
+            notificationsEnabled = !notificationsEnabled;
+            const message = notificationsEnabled ? 
+                '🔔 Notifications enabled! You\'ll receive alerts for incidents in your area.' :
+                '🔕 Notifications disabled.';
+            showAlert('success', message);
+        }
+
+        // Map view
+        function openMapView() {
+            showAlert('success', '🗺 Opening satellite map view with real-time incident markers...');
+            // In a real app, this would open a full-screen map
+        }
+
+        // Simulate real-time notifications
+        function simulateRealTimeAlerts() {
+            const alerts = [
+                { type: 'warning', message: '⚠ New incident reported 2.3km from your location' },
+                { type: 'success', message: '🎉 Community goal achieved: 1000+ reports this month!' },
+                { type: 'success', message: '🌟 You earned the "Eagle Eye" badge for accurate reporting!' },
+                { type: 'warning', message: '🛰 Satellite detected unusual activity in Bhavnagar region' }
+            ];
+            
+            setInterval(() => {
+                if (Math.random() > 0.85 && notificationsEnabled) {
+                    const alert = alerts[Math.floor(Math.random() * alerts.length)];
+                    showAlert(alert.type, alert.message);
+                }
+            }, 15000);
+        }
+
+        // Gamification features
+        function updateUserProgress() {
+            // Simulate user progression
+            const progressElements = document.querySelectorAll('.progress-fill');
+            progressElements.forEach(el => {
+                const currentWidth = parseInt(el.style.width);
+                if (Math.random() > 0.9 && currentWidth < 100) {
+                    el.style.width = Math.min(currentWidth + 1, 100) + '%';
+                }
+            });
+        }
+
+        // Initialize app
+        document.addEventListener('DOMContentLoaded', function() {
+            simulateGPS();
+            updateStats();
+            simulateRealTimeAlerts();
+            
+            // Update progress periodically
+            setInterval(updateUserProgress, 10000);
+            
+            // Add click handlers for nav links
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const target = this.getAttribute('href').substring(1);
+                    showAlert('success', 📍 Navigating to ${target} section...);
+                });
+            });
+            
+            // Close modal when clicking outside
+            document.getElementById('reportModal').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    closeModal();
+                }
+            });
+            
+            // Simulate periodic data refresh
+            setInterval(() => {
+                if (Math.random() > 0.7) {
+                    const cards = document.querySelectorAll('.card');
+                    cards.forEach(card => {
+                        card.style.transform = 'scale(1.02)';
+                        setTimeout(() => {
+                            card.style.transform = '';
+                        }, 200);
+                    });
+                }
+            }, 8000);
+            
+            // Add loading animation for initial GPS
+            setTimeout(() => {
+                simulateGPS();
+                showAlert('success', '📍 GPS location detected! Ready to report incidents.');
+            }, 2000);
+        });
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            if (e.ctrlKey && e.key === 'r') {
+                e.preventDefault();
+                openReportModal();
+            }
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+        // Add slide-out animation for alerts
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideOut {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(100%); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Service Worker simulation for offline capabilities
+        if ('serviceWorker' in navigator) {
+            console.log('🔄 Offline reporting capabilities enabled');
+            showAlert('success', '📱 App ready for offline reporting!');
+        }
+
+        // Simulate real-time satellite data updates
+        setInterval(() => {
+            if (Math.random() > 0.85) {
+                const aiIndicator = document.querySelector('.ai-indicator');
+                if (aiIndicator) {
+                    aiIndicator.style.animation = 'none';
+                    setTimeout(() => {
+                        aiIndicator.style.animation = 'shimmer 2s ease-in-out infinite';
+                    }, 100);
+                }
+            }
+        }, 12000);
+    </script>
+</body>
+</html>;">
+                        Reported 2 hours ago • Kutch District, Gujarat
+                    </div>
+                    <span class="report-status status-investigating">AI Validating</span>
+                </div>
+                <div class="report-item">
+                    <strong>Industrial Waste Dumping</strong>
+                    <div style="font-size: 0.9rem; opacity: 0.8; margin: 0.5rem 0;">
+                        Reported 5 hours ago • Bharuch Coast
+                    </div>
+                    <span class="report-status status-verified">Verified ✓</span>
+                </div>
+                <div class="report-item">
+                    <strong>Land Reclamation Activity</strong>
+                    <div style="font-size: 0.9rem; opacity: 0.8; margin: 0.5rem 0
